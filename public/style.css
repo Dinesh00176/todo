@@ -1,0 +1,296 @@
+:root {
+    --bg-color: #080808;
+    --card-bg: #111111;
+    --border-color: #333333;
+    --primary: #FF3E00;
+    /* Kinetic Orange */
+    --primary-dim: rgba(255, 62, 0, 0.2);
+    --text-main: #ECECEC;
+    --text-muted: #666666;
+    --font-heading: 'Syne', sans-serif;
+    --font-body: 'Public Sans', sans-serif;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-main);
+    font-family: var(--font-body);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    overflow: hidden;
+    position: relative;
+    background-image:
+        radial-gradient(circle at 50% 50%, #1a1a1a 1px, transparent 1px);
+    background-size: 40px 40px;
+}
+
+/* Atmospheric Glow */
+.background-blobs {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 60vw;
+    height: 60vw;
+    transform: translate(-50%, -50%);
+    background: radial-gradient(circle, rgba(255, 62, 0, 0.08) 0%, rgba(0, 0, 0, 0) 70%);
+    z-index: -1;
+    pointer-events: none;
+}
+
+/* Hide original blobs structure but keep container */
+.blob {
+    display: none;
+}
+
+/* App Container */
+.app-container {
+    width: 100%;
+    max-width: 500px;
+    background: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 4px;
+    /* Brutalist/Sharp */
+    padding: 2.5rem;
+    box-shadow: 0 0 0 1px #222, 0 20px 60px rgba(0, 0, 0, 0.5);
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+    max-height: 90vh;
+    position: relative;
+}
+
+/* Decorative "Tape" or Accent at top */
+.app-container::before {
+    content: '';
+    position: absolute;
+    top: -1px;
+    left: 20px;
+    right: 20px;
+    height: 2px;
+    background: var(--primary);
+    box-shadow: 0 0 10px var(--primary);
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    padding-bottom: 1.5rem;
+    border-bottom: 1px solid var(--border-color);
+}
+
+header h1 {
+    font-family: var(--font-heading);
+    font-size: 3rem;
+    font-weight: 800;
+    line-height: 0.9;
+    letter-spacing: -1px;
+    color: var(--text-main);
+    text-transform: lowercase;
+}
+
+header h1::after {
+    content: '_';
+    color: var(--primary);
+    animation: blink 1s step-end infinite;
+}
+
+#date-display {
+    color: var(--text-muted);
+    font-size: 0.8rem;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+/* Input Group */
+.input-group {
+    position: relative;
+    display: flex;
+    gap: 0;
+    border: 1px solid var(--border-color);
+    background: #0d0d0d;
+}
+
+#todo-input {
+    width: 100%;
+    padding: 1.2rem;
+    border: none;
+    background: transparent;
+    color: var(--text-main);
+    font-size: 1rem;
+    font-family: var(--font-body);
+}
+
+#todo-input:focus {
+    outline: none;
+    background: #141414;
+}
+
+#add-btn {
+    width: 60px;
+    border: none;
+    border-left: 1px solid var(--border-color);
+    background: transparent;
+    color: var(--text-muted);
+    font-size: 1.1rem;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+#add-btn:hover {
+    background: var(--primary);
+    color: black;
+}
+
+/* Todo List */
+.list-container {
+    flex-grow: 1;
+    overflow-y: auto;
+    padding-right: 5px;
+}
+
+/* Custom Scrollbar - Minimal */
+.list-container::-webkit-scrollbar {
+    width: 4px;
+}
+
+.list-container::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.list-container::-webkit-scrollbar-thumb {
+    background: #333;
+}
+
+.list-container::-webkit-scrollbar-thumb:hover {
+    background: #555;
+}
+
+#todo-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    /* Connected list */
+}
+
+.todo-item {
+    background: transparent;
+    padding: 1rem 0;
+    border-bottom: 1px solid #1a1a1a;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    transition: all 0.2s ease;
+    animation: slideIn 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.todo-item:hover {
+    background: linear-gradient(90deg, transparent, rgba(255, 62, 0, 0.03));
+    padding-left: 1rem;
+    /* Slight shift */
+}
+
+.todo-item.completed .todo-text {
+    text-decoration: line-through;
+    color: #444;
+}
+
+/* Custom Checkbox as a tiny square */
+.checkbox {
+    appearance: none;
+    -webkit-appearance: none;
+    width: 18px;
+    height: 18px;
+    border: 1px solid #444;
+    cursor: pointer;
+    position: relative;
+    transition: all 0.2s;
+}
+
+.checkbox:checked {
+    background-color: var(--primary);
+    border-color: var(--primary);
+}
+
+.todo-text {
+    flex-grow: 1;
+    font-size: 0.95rem;
+    font-weight: 300;
+    transition: color 0.2s;
+}
+
+.delete-btn {
+    background: transparent;
+    border: none;
+    color: #333;
+    cursor: pointer;
+    font-size: 0.9rem;
+    padding: 5px;
+    transition: all 0.2s;
+    opacity: 0;
+    transform: translateX(-10px);
+}
+
+.todo-item:hover .delete-btn {
+    opacity: 1;
+    transform: translateX(0);
+    color: var(--text-muted);
+}
+
+.delete-btn:hover {
+    color: var(--primary);
+}
+
+/* Status Bar */
+.status-bar {
+    border-top: 1px solid var(--border-color);
+    padding-top: 1.5rem;
+    display: flex;
+    justify-content: flex-end;
+}
+
+#items-left {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.75rem;
+    color: #444;
+    background: #0d0d0d;
+    padding: 4px 8px;
+    border: 1px solid #222;
+}
+
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes blink {
+    50% {
+        opacity: 0;
+    }
+}
+
+@media (max-width: 480px) {
+    .app-container {
+        height: 100vh;
+        max-height: 100vh;
+        border: none;
+        padding: 2rem;
+    }
+}
